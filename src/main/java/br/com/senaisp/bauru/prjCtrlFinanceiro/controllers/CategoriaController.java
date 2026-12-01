@@ -3,7 +3,7 @@ package br.com.senaisp.bauru.prjCtrlFinanceiro.controllers;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,7 +18,6 @@ import br.com.senaisp.bauru.prjCtrlFinanceiro.services.CategoriaService;
 
 @RestController
 @RequestMapping("/categorias")
-@CrossOrigin(origins = "*")
 public class CategoriaController {
 
     private final CategoriaService service;
@@ -42,12 +41,14 @@ public class CategoriaController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Categoria> cadastrar(@RequestBody Categoria categoria) {
         Categoria novaCategoria = service.salvar(categoria);
         return ResponseEntity.status(201).body(novaCategoria);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Categoria> atualizar( @PathVariable Long id, 
                                                 @RequestBody Categoria categoria) {
 
@@ -68,3 +69,4 @@ public class CategoriaController {
         return ResponseEntity.noContent().build();
     }
 }
+

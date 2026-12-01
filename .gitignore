@@ -60,3 +60,12 @@ spring-boot-devtools.yml
 *.iml
 *.iws
 *.ipr
+
+target/
+.env
+.env.*
+banco/
+*.db
+*.db-shm
+*.db-wal
+*.log

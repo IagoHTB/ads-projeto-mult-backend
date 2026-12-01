@@ -19,24 +19,22 @@ import com.nimbusds.jose.jwk.source.ImmutableSecret;
 
 @Configuration
 public class JwtConfig {
-
-    @Bean
-    SecretKey jwtKey(@Value("${app.jwt.secret}") String secret) {
-        if (secret.getBytes(StandardCharsets.UTF_8).length < 32)
-            throw new IllegalArgumentException("JWT_SECRET deve ter ao menos 32 bytes");
-        return new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
-    }
-
-    @Bean
-    JwtDecoder jwtDecoder(SecretKey key, @Value("${app.jwt.issuer}") String issuer) {
-        NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(key)
-            .macAlgorithm(MacAlgorithm.HS256).build();
-        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(issuer));
-        return decoder;
-    }
-
-    @Bean
-    JwtEncoder jwtEncoder(SecretKey key) {
-        return new NimbusJwtEncoder(new ImmutableSecret<>(key));
-    }
+  @Bean
+  SecretKey jwtKey(@Value("${app.jwt.secret}") String secret) {
+    if (secret.getBytes(StandardCharsets.UTF_8).length < 32)
+      throw new IllegalArgumentException("JWT_SECRET deve ter ao menos 32 bytes");
+    return new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+  }
+  @Bean
+  JwtDecoder jwtDecoder(SecretKey key, @Value("${app.jwt.issuer}") String issuer) {
+    NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(key)
+      .macAlgorithm(MacAlgorithm.HS256).build();
+    decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(issuer));
+    return decoder;
+  }
+  @Bean
+  JwtEncoder jwtEncoder(SecretKey key) {
+    return new NimbusJwtEncoder(new ImmutableSecret<>(key));
+  }
 }
+

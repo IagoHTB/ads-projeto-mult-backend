@@ -34,9 +34,8 @@ public class Usuario {
     //Constructors
     public Usuario() {}
     
-    public Usuario(String nome, String email, String senhaHash, Perfil perfil, Boolean ativo) {
+    public Usuario(String nome, String senhaHash, Perfil perfil, Boolean ativo) {
             this.nome = nome;
-            this.email = email;
             this.senhaHash = senhaHash;
             this.perfil = perfil;
             this.ativo = ativo;
@@ -87,3 +86,4 @@ public class Usuario {
         return id;
     }
 }
+
