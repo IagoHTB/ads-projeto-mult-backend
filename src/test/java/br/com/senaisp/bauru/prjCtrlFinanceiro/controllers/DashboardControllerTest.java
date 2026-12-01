@@ -17,7 +17,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.DashboardResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.DashboardResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.security.SecurityConfig;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.services.DashboardService;
 
