@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LancamentoRequest;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LancamentoResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.services.LancamentoService;
+import jakarta.validation.Valid;
 
 // O dono do lançamento vem SEMPRE do token (jwt.getSubject()), nunca da URL.
 @RestController
@@ -48,14 +49,14 @@ public class LancamentoController {
 
     @PostMapping
     public ResponseEntity<LancamentoResponse> cadastrar(
-            @AuthenticationPrincipal Jwt jwt, @RequestBody LancamentoRequest dados) {
+            @AuthenticationPrincipal Jwt jwt, @Valid @RequestBody LancamentoRequest dados) {
         return ResponseEntity.status(201).body(service.cadastrar(usuarioId(jwt), dados));
     }
 
     @PutMapping("/{id}")
     public LancamentoResponse atualizar(@AuthenticationPrincipal Jwt jwt,
                                         @PathVariable Long id,
-                                        @RequestBody LancamentoRequest dados) {
+                                        @Valid @RequestBody LancamentoRequest dados) {
         return service.atualizar(usuarioId(jwt), id, dados);
     }
 

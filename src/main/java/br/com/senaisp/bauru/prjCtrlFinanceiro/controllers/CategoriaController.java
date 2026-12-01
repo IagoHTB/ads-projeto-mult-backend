@@ -3,6 +3,7 @@ package br.com.senaisp.bauru.prjCtrlFinanceiro.controllers;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Categoria;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.services.CategoriaService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/categorias")
@@ -42,14 +44,16 @@ public class CategoriaController {
     }
 
     @PostMapping
-    public ResponseEntity<Categoria> cadastrar(@RequestBody Categoria categoria) {
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Categoria> cadastrar(@Valid @RequestBody Categoria categoria) {
         Categoria novaCategoria = service.salvar(categoria);
         return ResponseEntity.status(201).body(novaCategoria);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Categoria> atualizar( @PathVariable Long id, 
-                                                @RequestBody Categoria categoria) {
+                                                @Valid @RequestBody Categoria categoria) {
 
         Categoria categoriaAtualizada =service.atualizar(id,categoria);
         if (categoriaAtualizada == null) {
@@ -60,6 +64,7 @@ public class CategoriaController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         boolean excluida = service.excluir(id);
         if (!excluida) {

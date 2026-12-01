@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LoginRequest;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LoginResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.services.AutenticacaoService;
+import jakarta.validation.Valid;
 
 // Servlet path já é /api, então a URL pública é POST /api/auth/login
 @RestController
@@ -21,7 +22,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public LoginResponse login(@RequestBody LoginRequest req) {
+    public LoginResponse login(@Valid @RequestBody LoginRequest req) {
         return service.login(req);
     }
 }

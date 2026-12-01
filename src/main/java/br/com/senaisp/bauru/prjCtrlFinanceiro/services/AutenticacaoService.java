@@ -53,7 +53,11 @@ public class AutenticacaoService {
         JwtClaimsSet claims = JwtClaimsSet.builder()
             .issuer(issuer).issuedAt(agora)
             .expiresAt(agora.plus(minutos, ChronoUnit.MINUTES))
-            .subject(u.getId().toString()).build();
+            .subject(u.getId().toString())
+            .claim("nome", u.getNome())
+            .claim("email", u.getEmail())
+            .claim("perfil", u.getPerfil().name())
+            .build();
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
         String token = jwtEncoder.encode(JwtEncoderParameters.from(header, claims))
             .getTokenValue();

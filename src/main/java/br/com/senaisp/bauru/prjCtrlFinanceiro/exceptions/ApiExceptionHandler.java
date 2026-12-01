@@ -1,14 +1,18 @@
 package br.com.senaisp.bauru.prjCtrlFinanceiro.exceptions;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -52,5 +56,50 @@ public class ApiExceptionHandler {
     public ResponseEntity<Map<String, String>> credenciaisInvalidas(BadCredentialsException ex) {
         return ResponseEntity.status(401)
                 .body(Map.of("erro", "Credenciais inválidas"));
+    }
+
+    // Status escolhido no Service (409 e-mail duplicado, 400 senha inválida etc.)
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, String>> statusEspecifico(ResponseStatusException ex) {
+        String mensagem = ex.getReason() != null ? ex.getReason() : "Requisição inválida";
+        return ResponseEntity.status(ex.getStatusCode()).body(Map.of("erro", mensagem));
+    }
+
+    // 400 - Bean Validation nos corpos (@Valid @RequestBody)
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, Object>> tratarValidacao(
+            MethodArgumentNotValidException ex) {
+
+        Map<String, String> erros = new LinkedHashMap<>();
+
+        ex.getBindingResult()
+          .getFieldErrors()
+          .forEach(erro ->
+              erros.putIfAbsent(
+                  erro.getField(),
+                  erro.getDefaultMessage()
+              )
+          );
+
+        Map<String, Object> resposta = new LinkedHashMap<>();
+
+        resposta.put("status", 400);
+        resposta.put("mensagem", "Dados inválidos");
+        resposta.put("erros", erros);
+
+        return ResponseEntity.badRequest().body(resposta);
+    }
+
+    // 400 - validação de parâmetros de consulta (@RequestParam @Min/@Max)
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity<Map<String, Object>> tratarValidacaoParametros(
+            HandlerMethodValidationException ex) {
+
+        Map<String, Object> resposta = new LinkedHashMap<>();
+
+        resposta.put("status", 400);
+        resposta.put("mensagem", "Parâmetros da requisição inválidos");
+
+        return ResponseEntity.badRequest().body(resposta);
     }
 }

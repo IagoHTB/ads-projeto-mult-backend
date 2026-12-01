@@ -60,3 +60,7 @@ spring-boot-devtools.yml
 *.iml
 *.iws
 *.ipr
+
+# SQLite auxiliares
+*.db-shm
+*.db-wal

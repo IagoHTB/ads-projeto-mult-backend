@@ -10,6 +10,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "categorias")
@@ -19,12 +22,16 @@ public class Categoria {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
+    @NotBlank(message = "Informe a descrição")
+    @Size(max = 100, message = "Descrição limitada a 100 caracteres")
     @Column(nullable = false)
     private String descricao;
     
+    @NotNull(message = "Informe o tipo")
     @Enumerated(EnumType.STRING)
     private TipoLancamento tipo;
     
+    @NotNull(message = "Informe a situação")
     @Column(nullable = false)
     private Boolean ativa;
 
