@@ -14,7 +14,7 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.web.servlet.MockMvc;
 
 import br.com.senaisp.bauru.prjCtrlFinanceiro.controllers.DashboardController;
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.DashboardResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.DashboardResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.security.SecurityConfig;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.services.DashboardService;
 

@@ -22,41 +22,48 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/lancamentos")
 public class LancamentoController {
+
     private final LancamentoService service;
+
     public LancamentoController(LancamentoService service) {
         this.service = service;
     }
+
+    private Long usuarioId(Jwt jwt) {
+        return Long.valueOf(jwt.getSubject());
+    }
+
     @GetMapping
     public List<LancamentoResponse> listar(@AuthenticationPrincipal Jwt jwt) {
-        return service.listar(Long.valueOf(jwt.getSubject()));
+        return service.listar(usuarioId(jwt));
     }
-  
+
+    @GetMapping("/{id}")
+    public LancamentoResponse buscarPorId(@AuthenticationPrincipal Jwt jwt,
+                                          @PathVariable Long id) {
+        return service.buscarPorIdAndUsuarioId(id, usuarioId(jwt));
+    }
+
     @PostMapping
     public ResponseEntity<LancamentoResponse> cadastrar(
-    		@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody LancamentoRequest dados) {
-        return ResponseEntity.status(201).body(service.cadastrar(Long.valueOf(jwt.getSubject()), dados));
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody LancamentoRequest dados) {
+        LancamentoResponse lancamento = service.cadastrar(usuarioId(jwt), dados);
+        return ResponseEntity.status(201).body(lancamento);
     }
-    
-    @GetMapping("/{id}")
-    public ResponseEntity<LancamentoResponse> buscarPorIdAndUsuarioId(
-    		@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
-        return ResponseEntity.status(200).body(service.buscarPorIdAndUsuarioId(id, Long.valueOf(jwt.getSubject())));
-    }
-    
+
     @PutMapping("/{id}")
-    public ResponseEntity<LancamentoResponse> atualizar(
-    		@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,@Valid @RequestBody LancamentoRequest dados) {
-    return ResponseEntity.status(200).body(service.alterar(Long.valueOf(jwt.getSubject()), id, dados));
+    public LancamentoResponse atualizar(@AuthenticationPrincipal Jwt jwt,
+                                        @PathVariable Long id,
+                                        @Valid @RequestBody LancamentoRequest dados) {
+        return service.alterar(usuarioId(jwt), id, dados);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<LancamentoResponse> apagar(
-    		@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
-        boolean excluida = service.excluir(Long.valueOf(jwt.getSubject()), id);
-        if (!excluida) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.noContent().build();
-    }   
+    public ResponseEntity<Void> excluir(@AuthenticationPrincipal Jwt jwt,
+                                        @PathVariable Long id) {
+        boolean excluido = service.excluir(usuarioId(jwt), id);
+        return excluido ? ResponseEntity.noContent().build()
+                        : ResponseEntity.notFound().build();
+    }
 }
-

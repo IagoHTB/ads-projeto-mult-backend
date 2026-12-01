@@ -6,7 +6,7 @@ import java.time.YearMonth;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.DashboardResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.DashboardResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Lancamento;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.repositories.LancamentoRepository;
 
@@ -15,15 +15,12 @@ public class DashboardService {
 
     private final LancamentoRepository repository;
 
-    public DashboardService(
-            LancamentoRepository repository) {
-
+    public DashboardService(LancamentoRepository repository) {
         this.repository = repository;
     }
 
     @Transactional(readOnly = true)
-    public DashboardResponse resumir(
-            Long usuarioId, int ano, int mes) {
+    public DashboardResponse resumir(Long usuarioId, int ano, int mes) {
 
         YearMonth periodo = YearMonth.of(ano, mes);
 
@@ -42,14 +39,10 @@ public class DashboardService {
             switch (lancamento.getCategoria().getTipo()) {
 
                 case RECEITA ->
-                    receitas = receitas.add(
-                        lancamento.getValor()
-                    );
+                    receitas = receitas.add(lancamento.getValor());
 
                 case DESPESA ->
-                    despesas = despesas.add(
-                        lancamento.getValor()
-                    );
+                    despesas = despesas.add(lancamento.getValor());
             }
         }
 
