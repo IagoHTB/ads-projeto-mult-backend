@@ -5,8 +5,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.LoginRequest;
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.LoginResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LoginRequest;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LoginResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.services.AutenticacaoService;
 import jakarta.validation.Valid;
 
