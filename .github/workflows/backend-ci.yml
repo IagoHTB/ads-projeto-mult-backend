@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      JWT_SECRET: chave-exclusiva-para-testes-automatizados-2026
+      JWT_SECRET: "uDH85kMjUy2/SgyRIN/OwmqhlmJ+6z0xD+yzd78ZLxQ="
 
     steps:
 

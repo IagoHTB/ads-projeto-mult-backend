@@ -12,7 +12,7 @@ import org.mockito.Mock;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.DashboardResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.DashboardResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Categoria;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Lancamento;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.enums.TipoLancamento;

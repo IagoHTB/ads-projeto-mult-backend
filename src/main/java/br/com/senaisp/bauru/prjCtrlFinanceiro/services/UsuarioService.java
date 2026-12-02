@@ -1,11 +1,10 @@
 package br.com.senaisp.bauru.prjCtrlFinanceiro.services;
 
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import java.nio.charset.StandardCharsets;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -17,101 +16,120 @@ import br.com.senaisp.bauru.prjCtrlFinanceiro.exceptions.RecursoNaoEncontradoExc
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Usuario;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.repositories.UsuarioRepository;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
 @Service
 public class UsuarioService {
 
-    private final UsuarioRepository repository;
-    private final PasswordEncoder passwordEncoder;
+	private final UsuarioRepository repository;
+	private final PasswordEncoder passwordEncoder;
 
-    public UsuarioService(UsuarioRepository repository, PasswordEncoder passwordEncoder) {
-        this.repository = repository;
-        this.passwordEncoder = passwordEncoder;
-    }
+	public UsuarioService(UsuarioRepository repository, PasswordEncoder passwordEncoder) {
 
-    private UsuarioResponse toResponse(Usuario usuario) {
-        return new UsuarioResponse(usuario.getId(), usuario.getNome(), usuario.getEmail(),
-                usuario.getPerfil(), usuario.getAtivo());
-    }
+		this.repository = repository;
+		this.passwordEncoder = passwordEncoder;
+	}
 
-    private Usuario localizar(Long id) {
-        return repository.findById(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
-    }
+	private UsuarioResponse toResponse(Usuario usuario) {
 
-    @Transactional(readOnly = true)
-    public List<UsuarioResponse> listar() {
-        return repository.findAll().stream().map(this::toResponse).toList();
-    }
+		return new UsuarioResponse(usuario.getId(), usuario.getNome(), usuario.getEmail(), usuario.getPerfil(),
+				usuario.getAtivo());
+	}
 
-    @Transactional(readOnly = true)
-    public UsuarioResponse buscarPorId(Long id) {
-        return toResponse(localizar(id));
-    }
+	private Usuario localizar(Long id) {
 
-    @Transactional
-    public UsuarioResponse cadastrar(UsuarioRequest request) {
-        String email = request.email().trim().toLowerCase(Locale.ROOT);
+		return repository.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
+	}
 
-        if (repository.existsByEmail(email)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "E-mail já cadastrado");
-        }
+	@Transactional(readOnly = true)
+	public List<UsuarioResponse> listar() {
 
-        if (request.senha() == null || request.senha().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe a senha");
-        }
-        validarSenha(request.senha());
+		return repository.findAll().stream().map(this::toResponse).toList();
+	}
 
-        Usuario usuario = new Usuario();
-        usuario.setNome(request.nome());
-        usuario.setEmail(email);
-        usuario.setSenhaHash(passwordEncoder.encode(request.senha()));
-        usuario.setPerfil(request.perfil());
-        usuario.setAtivo(true);
+	@Transactional(readOnly = true)
+	public UsuarioResponse buscarPorId(Long id) {
 
-        return toResponse(repository.save(usuario));
-    }
+		return toResponse(localizar(id));
+	}
 
-    @Transactional
-    public UsuarioResponse atualizar(Long id, UsuarioRequest request) {
-        Usuario usuario = localizar(id);
+	@Transactional
+	public UsuarioResponse cadastrar(UsuarioRequest request) {
 
-        String email = request.email().trim().toLowerCase(Locale.ROOT);
+		String email = request.email().trim().toLowerCase(Locale.ROOT);
 
-        if (repository.existsByEmailAndIdNot(email, id)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "E-mail já cadastrado");
-        }
+		if (repository.existsByEmail(email)) {
 
-        usuario.setNome(request.nome());
-        usuario.setEmail(email);
-        usuario.setPerfil(request.perfil());
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "E-mail já cadastrado");
+		}
 
-        // Senha opcional na alteração: se não vier, preserva o hash atual
-        if (request.senha() != null && !request.senha().isEmpty()) {
-            validarSenha(request.senha());
-            usuario.setSenhaHash(passwordEncoder.encode(request.senha()));
-        }
+		if (request.senha() == null || request.senha().isBlank()) {
 
-        return toResponse(repository.save(usuario));
-    }
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe a senha");
+		}
 
-    @Transactional
-    public UsuarioResponse alterarSituacao(Long id, UsuarioSituacaoRequest request) {
-        Usuario usuario = localizar(id);
+		Usuario usuario = new Usuario();
 
-        if (request.ativo() == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe a situação do usuário");
-        }
+		usuario.setNome(request.nome());
+		usuario.setEmail(email);
 
-        usuario.setAtivo(request.ativo());
+		usuario.setSenhaHash(passwordEncoder.encode(request.senha()));
 
-        return toResponse(repository.save(usuario));
-    }
+		usuario.setPerfil(request.perfil());
+		usuario.setAtivo(true);
 
-    private void validarSenha(String senha) {
-        if (senha == null || senha.isBlank() || senha.length() < 8
-                || senha.getBytes(StandardCharsets.UTF_8).length > 72) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "A senha deve possuir pelo menos 8 caracteres e no máximo 72 bytes");
-        }
-    }
+		return toResponse(repository.save(usuario));
+	}
+
+	@Transactional
+	public UsuarioResponse atualizar(Long id, UsuarioRequest request) {
+
+		Usuario usuario = localizar(id);
+
+		String email = request.email().trim().toLowerCase(Locale.ROOT);
+
+		if (repository.existsByEmailAndIdNot(email, id)) {
+
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "E-mail já cadastrado");
+		}
+
+		usuario.setNome(request.nome());
+		usuario.setEmail(email);
+		usuario.setPerfil(request.perfil());
+
+		if (request.senha() != null && !request.senha().isEmpty()) {
+
+			validarSenha(request.senha());
+
+			usuario.setSenhaHash(passwordEncoder.encode(request.senha()));
+		}
+
+		return toResponse(repository.save(usuario));
+	}
+
+	@Transactional
+	public UsuarioResponse alterarSituacao(Long id, UsuarioSituacaoRequest request) {
+
+		Usuario usuario = localizar(id);
+
+		if (request.ativo() == null) {
+
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe a situação do usuário");
+		}
+
+		usuario.setAtivo(request.ativo());
+
+		return toResponse(repository.save(usuario));
+	}
+
+	private void validarSenha(String senha) {
+
+		if (senha == null || senha.isBlank() || senha.length() < 8
+				|| senha.getBytes(StandardCharsets.UTF_8).length > 72) {
+
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"A senha deve possuir pelo menos 8 caracteres " + "e no máximo 72 bytes");
+		}
+	}
 }

@@ -1,11 +1,11 @@
 package br.com.senaisp.bauru.prjCtrlFinanceiro;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import java.math.BigDecimal;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class CalculoFinanceiroTest {
 
