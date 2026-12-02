@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.DashboardResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.DashboardResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.services.DashboardService;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

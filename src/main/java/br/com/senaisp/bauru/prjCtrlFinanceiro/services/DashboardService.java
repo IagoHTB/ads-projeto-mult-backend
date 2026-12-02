@@ -6,7 +6,7 @@ import java.time.YearMonth;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.DashboardResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.DashboardResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Lancamento;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.repositories.LancamentoRepository;
 
