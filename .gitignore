@@ -61,11 +61,6 @@ spring-boot-devtools.yml
 *.iws
 *.ipr
 
-target/
-.env
-.env.*
-banco/
-*.db
+# SQLite auxiliares
 *.db-shm
 *.db-wal
-*.log
