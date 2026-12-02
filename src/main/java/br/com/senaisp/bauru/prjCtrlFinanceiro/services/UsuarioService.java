@@ -10,9 +10,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.UsuarioRequest;
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.UsuarioResponse;
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.UsuarioSituacaoRequest;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.UsuarioRequest;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.UsuarioResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.UsuarioSituacaoRequest;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.exceptions.RecursoNaoEncontradoException;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Usuario;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.repositories.UsuarioRepository;
