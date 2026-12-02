@@ -13,8 +13,8 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.LoginRequest;
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.LoginResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LoginRequest;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LoginResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Usuario;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.repositories.UsuarioRepository;
 

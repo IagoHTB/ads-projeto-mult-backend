@@ -64,14 +64,14 @@ public class LancamentoService {
     
     @Transactional(readOnly = true)
     public LancamentoResponse buscarPorIdAndUsuarioId(Long id, Long usuarioId) {
-        if (!usuarios.existsById(usuarioId))
+    	if (!usuarios.existsById(usuarioId))
             throw new RecursoNaoEncontradoException("Usuário não encontrado");
-        // findByIdAndUsuarioId só devolve o lançamento se ele for DESTE usuário
-        return lancamentos.findByIdAndUsuarioId(id, usuarioId)
-            .map(this::converter)
-            .orElseThrow(() -> new RecursoNaoEncontradoException("Lançamento não encontrado"));
+    	if (!lancamentos.existsById(id))
+            throw new RecursoNaoEncontradoException("Lançamento não encontrado");
+    	return lancamentos.findByIdAndUsuarioId(id, usuarioId).stream()
+    			.map(this::converter).toList().getFirst();
     }
-
+    
     @Transactional
     public LancamentoResponse alterar(Long usuarioId, Long id, LancamentoRequest dados) {
         usuarios.findById(usuarioId)
@@ -96,16 +96,14 @@ public class LancamentoService {
     
     @Transactional
     public boolean excluir(Long usuarioId, Long id) {
-        if (!usuarios.existsById(usuarioId))
+    		if (!usuarios.existsById(usuarioId))
+    			return false;
+    		if (!lancamentos.existsById(id)) 
             return false;
-        // só encontra o lançamento se ele pertencer ao usuário autenticado
-        var lancamento = lancamentos.findByIdAndUsuarioId(id, usuarioId);
-        if (lancamento.isEmpty())
-            return false;
-        lancamentos.delete(lancamento.get());
+        lancamentos.deleteById(id);
         return true;
     }
-
+    
     private LancamentoResponse converter(Lancamento l) {
         return new LancamentoResponse(l.getId(), l.getDescricao(),
             l.getValor(), l.getDataLancamento(), l.getObservacao(),

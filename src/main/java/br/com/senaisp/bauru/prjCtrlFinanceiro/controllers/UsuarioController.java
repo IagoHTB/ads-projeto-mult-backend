@@ -14,9 +14,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.UsuarioRequest;
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.UsuarioResponse;
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.UsuarioSituacaoRequest;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.UsuarioRequest;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.UsuarioResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.UsuarioSituacaoRequest;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.services.UsuarioService;
 import jakarta.validation.Valid;
 
