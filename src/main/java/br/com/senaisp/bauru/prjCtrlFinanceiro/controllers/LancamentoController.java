@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LancamentoRequest;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LancamentoResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.exceptions.RecursoNaoEncontradoException;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.services.LancamentoService;
 import jakarta.validation.Valid;
 
@@ -44,7 +45,7 @@ public class LancamentoController {
     @GetMapping("/{id}")
     public LancamentoResponse buscarPorId(@AuthenticationPrincipal Jwt jwt,
                                           @PathVariable Long id) {
-        return service.buscarPorId(usuarioId(jwt), id);
+        return service.buscarPorIdAndUsuarioId(id, usuarioId(jwt));
     }
 
     @PostMapping
@@ -57,13 +58,15 @@ public class LancamentoController {
     public LancamentoResponse atualizar(@AuthenticationPrincipal Jwt jwt,
                                         @PathVariable Long id,
                                         @Valid @RequestBody LancamentoRequest dados) {
-        return service.atualizar(usuarioId(jwt), id, dados);
+        return service.alterar(usuarioId(jwt), id, dados);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@AuthenticationPrincipal Jwt jwt,
                                         @PathVariable Long id) {
-        service.excluir(usuarioId(jwt), id);
+        if (!service.excluir(usuarioId(jwt), id)) {
+            throw new RecursoNaoEncontradoException("Lançamento não encontrado");
+        }
         return ResponseEntity.noContent().build();
     }
 }

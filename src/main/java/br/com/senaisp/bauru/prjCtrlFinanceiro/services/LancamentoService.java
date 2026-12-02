@@ -6,8 +6,8 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.LancamentoRequest;
-import br.com.senaisp.bauru.prjCtrlFinanceiro.dtos.LancamentoResponse;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LancamentoRequest;
+import br.com.senaisp.bauru.prjCtrlFinanceiro.dto.LancamentoResponse;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.exceptions.RecursoNaoEncontradoException;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Categoria;
 import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Lancamento;
@@ -82,7 +82,9 @@ public class LancamentoService {
         if (dados.categoriaId()!=null) {
         	categoria = categorias.findById(dados.categoriaId())
             .orElseThrow(() -> new RecursoNaoEncontradoException("Categoria não encontrada"));
-        	if (!Boolean.TRUE.equals(categoria.getAtiva())) {
+        	// só exige categoria ativa se o lançamento estiver trocando de categoria
+        	boolean mudouCategoria = !categoria.getId().equals(l.getCategoria().getId());
+        	if (mudouCategoria && !Boolean.TRUE.equals(categoria.getAtiva())) {
         		throw new IllegalArgumentException("Categoria inativa!");
         	}
         	l.setCategoria(categoria);
